@@ -1,6 +1,6 @@
 # ADR-001: Document Storage Format
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 

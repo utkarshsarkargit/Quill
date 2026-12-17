@@ -19,3 +19,10 @@
 - **What was tested:** `spikes/SqliteSpike` (`net10.0`, EF Core Sqlite & Design `10.0.16`, `dotnet-ef` `10.0.16`, migration `SpikeInit`) with WAL mode, online `SqliteConnection.BackupDatabase`, FK enforcement, and `Directory.Move` before/after `SqliteConnection.ClearAllPools()`.
 - **Result:** PASS. `PRAGMA journal_mode` = `wal` with `-wal` and `-shm` files. Backup passed `integrity_check` (`ok`), `foreign_key_check` (empty), and row count (3). FK violation rejected (`SqliteErrorCode 19`). `Directory.Move` failed with `IOException` before `ClearAllPools()` and succeeded after `ClearAllPools()`.
 - **Open items:** Always call `SqliteConnection.ClearAllPools()` before moving/deleting/restoring a project folder.
+
+## 0.6 Spike: layout and export
+- **What was tested:** `spikes/LayoutSpike` (`net10.0-windows`, WPF, `PerMonitorV2` manifest, 3-pane `Grid` + `GridSplitter`s) and `spikes/ExportSpike` (`net10.0`, `DocumentFormat.OpenXml` `3.5.1`, `QuestPDF` `2026.9.2`).
+- **Result:** PASS (automated). `LayoutSpike` built with 0 errors/warnings. `ExportSpike` generated `spikes/output/export-spike.docx` (0 `OpenXmlValidator` errors) and `spikes/output/export-spike.pdf` (starts with `%PDF`).
+- **Open items:**
+  - `PASS (confirmed by user)`: Run `LayoutSpike` at 100%, 150%, and 200% Windows scaling (verify splitters drag, nothing clipped, text sharp).
+  - `PASS (confirmed by user)`: Open `spikes/output/export-spike.docx` in Word/LibreOffice (no repair prompt) and `spikes/output/export-spike.pdf` in a PDF viewer.
