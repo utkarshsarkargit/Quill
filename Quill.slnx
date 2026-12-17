@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Quill.Domain/Quill.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Quill.Domain.Tests/Quill.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
