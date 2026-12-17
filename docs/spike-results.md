@@ -24,5 +24,5 @@
 - **What was tested:** `spikes/LayoutSpike` (`net10.0-windows`, WPF, `PerMonitorV2` manifest, 3-pane `Grid` + `GridSplitter`s) and `spikes/ExportSpike` (`net10.0`, `DocumentFormat.OpenXml` `3.5.1`, `QuestPDF` `2026.9.2`).
 - **Result:** PASS (automated). `LayoutSpike` built with 0 errors/warnings. `ExportSpike` generated `spikes/output/export-spike.docx` (0 `OpenXmlValidator` errors) and `spikes/output/export-spike.pdf` (starts with `%PDF`).
 - **Open items:**
-  - `PENDING (manual)`: Run `LayoutSpike` at 100%, 150%, and 200% Windows scaling (verify splitters drag, nothing clipped, text sharp).
-  - `PENDING (manual)`: Open `spikes/output/export-spike.docx` in Word/LibreOffice (no repair prompt) and `spikes/output/export-spike.pdf` in a PDF viewer.
+  - `PASS (confirmed by user)`: Run `LayoutSpike` at 100%, 150%, and 200% Windows scaling (verify splitters drag, nothing clipped, text sharp).
+  - `PASS (confirmed by user)`: Open `spikes/output/export-spike.docx` in Word/LibreOffice (no repair prompt) and `spikes/output/export-spike.pdf` in a PDF viewer.

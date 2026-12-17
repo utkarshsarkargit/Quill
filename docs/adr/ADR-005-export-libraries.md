@@ -1,6 +1,6 @@
 # ADR-005: DOCX and PDF Export Libraries
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-004: WPF Three-Pane Layout and Per-Monitor DPI
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 
