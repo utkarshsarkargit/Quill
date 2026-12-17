@@ -9,3 +9,8 @@
 - **What was tested:** `spikes/DocFormat` (`net10.0-windows`, WPF) with `DocContent` JSON model and `FlowDocMapper` (`ToFlowDocument`/`FromFlowDocument`). Ran tests A–F on sample and 100,000-word documents.
 - **Result:** PASS. Tests A, B, C passed. Test D: `InsertParagraphBreak()` preserved `Tag` (`[h1, h1]`). Test E: `XamlReader.Parse` instantiated `Button`; JSON loader rejected unknown block type, unknown schema version, and nesting > 64. Test F (100k words): JSON save 6 ms / load 20 ms (561,030 bytes) vs XAML save 1,300 ms / load 240 ms (534,095 bytes).
 - **Open items:** ADR-001 written as Proposed.
+
+## 0.4 Spike: safe save
+- **What was tested:** `spikes/SafeSave` (`net10.0`) writing 10 MB versioned+SHA-256 payloads in 64 KB chunks with `Flush(flushToDisk: true)` and `File.Replace`/`File.Move`, killed mid-write at random 0–500 ms delays.
+- **Result:** PASS (after fix). Initial run with `File.Replace(temp, target, null)` left `target` missing 2/200 times. Switching to `File.Replace(temp, target, target + ".bak")` with a load-time fallback to `.bak` yielded: Replace (200 kills): complete=200, partial=0, missing=0, backwards=0, leftoverTmp=198; First save (100 kills): complete=100, partial=0, missing=0, backwards=0, leftoverTmp=100; Control (50 kills): complete=41, partial=9, missing=0, backwards=0.
+- **Open items:** Killing a process does not simulate power loss. Production must use a `.bak` backup path with load-time fallback and clean up orphaned `.tmp` files.
