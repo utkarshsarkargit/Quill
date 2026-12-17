@@ -14,3 +14,8 @@
 - **What was tested:** `spikes/SafeSave` (`net10.0`) writing 10 MB versioned+SHA-256 payloads in 64 KB chunks with `Flush(flushToDisk: true)` and `File.Replace`/`File.Move`, killed mid-write at random 0–500 ms delays.
 - **Result:** PASS (after fix). Initial run with `File.Replace(temp, target, null)` left `target` missing 2/200 times. Switching to `File.Replace(temp, target, target + ".bak")` with a load-time fallback to `.bak` yielded: Replace (200 kills): complete=200, partial=0, missing=0, backwards=0, leftoverTmp=198; First save (100 kills): complete=100, partial=0, missing=0, backwards=0, leftoverTmp=100; Control (50 kills): complete=41, partial=9, missing=0, backwards=0.
 - **Open items:** Killing a process does not simulate power loss. Production must use a `.bak` backup path with load-time fallback and clean up orphaned `.tmp` files.
+
+## 0.5 Spike: SQLite and EF Core
+- **What was tested:** `spikes/SqliteSpike` (`net10.0`, EF Core Sqlite & Design `10.0.16`, `dotnet-ef` `10.0.16`, migration `SpikeInit`) with WAL mode, online `SqliteConnection.BackupDatabase`, FK enforcement, and `Directory.Move` before/after `SqliteConnection.ClearAllPools()`.
+- **Result:** PASS. `PRAGMA journal_mode` = `wal` with `-wal` and `-shm` files. Backup passed `integrity_check` (`ok`), `foreign_key_check` (empty), and row count (3). FK violation rejected (`SqliteErrorCode 19`). `Directory.Move` failed with `IOException` before `ClearAllPools()` and succeeded after `ClearAllPools()`.
+- **Open items:** Always call `SqliteConnection.ClearAllPools()` before moving/deleting/restoring a project folder.
